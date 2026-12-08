@@ -1,4 +1,4 @@
-package com.elumi.worthittho.ui
+package com.elumi.worthittho.core.designsystem
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
@@ -19,7 +19,6 @@ val ChipLine = Color(0xFFCFCABD)
 val Accent = Color(0xFFB4400D)
 val Green = Color(0xFF2F6B4F)
 
-// Taruh file Manrope (OFL) di app/src/main/res/font/ dengan nama di bawah.
 val Manrope = FontFamily(
     Font(R.font.manrope_regular, FontWeight.Normal),
     Font(R.font.manrope_semibold, FontWeight.SemiBold),
@@ -50,7 +49,7 @@ object Ty {
 }
 
 @Composable
-fun JamKerjaTheme(content: @Composable () -> Unit) = MaterialTheme(
+fun WorthItThoTheme(content: @Composable () -> Unit) = MaterialTheme(
     colorScheme = lightColorScheme(
         primary = Ink, onPrimary = Color.White, background = Bg, onBackground = Ink,
         surface = Bg, onSurface = Ink,

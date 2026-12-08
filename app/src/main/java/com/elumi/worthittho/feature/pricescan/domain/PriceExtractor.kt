@@ -1,6 +1,5 @@
-package com.elumi.worthittho.ocr
+package com.elumi.worthittho.feature.pricescan.domain
 
-/** Satu baris teks hasil OCR beserta tinggi huruf (pendekatan ukuran font) dan posisi vertikalnya. */
 data class OcrLine(val text: String, val height: Int, val top: Int)
 
 enum class Kind { FINAL, ORIGINAL, INSTALLMENT, COMPUTED }
@@ -9,10 +8,6 @@ data class PriceCandidate(val amount: Long, val kind: Kind, val score: Double, v
 
 data class ScanResult(val main: PriceCandidate?, val others: List<PriceCandidate>)
 
-/**
- * Fungsi murni: daftar baris OCR masuk, harga akhir + alternatif keluar.
- * OCR hanya mengusulkan; pengguna selalu bisa memilih kandidat lain.
- */
 object PriceExtractor {
     private val money = Regex(
         """(rp\.?\s*)?(\d+(?:[.,]\d+)*)\s*(jt|juta|rb|ribu|k)?(?![\w%])""",
@@ -46,13 +41,13 @@ object PriceExtractor {
                 val raw = m.groupValues[2]
                 val suffix = m.groupValues[3].ifEmpty { null }
                 val hasSep = raw.contains('.') || raw.contains(',')
-                if (!hasRp && !hasSep && suffix == null) continue          // angka biasa (qty, tahun, berat)
-                if (raw.count { it.isDigit() } > 11) continue               // mirip barcode / SKU / telepon
+                if (!hasRp && !hasSep && suffix == null) continue
+                if (raw.count { it.isDigit() } > 11) continue
                 val amount = parse(raw, suffix) ?: continue
                 if (amount < 500 || amount > 10_000_000_000L) continue
 
                 val before = line.text.substring(0, m.range.first).lowercase().trimEnd()
-                if (before.endsWith("-") || cutWords.any { before.contains(it) }) continue // nominal potongan
+                if (before.endsWith("-") || cutWords.any { before.contains(it) }) continue
 
                 val score = 10.0 * line.height / maxH +
                     (if (promoWords.any { near.contains(it) }) 4 else 0) + (if (hasRp) 1 else 0)

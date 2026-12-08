@@ -1,4 +1,4 @@
-package com.elumi.worthittho.ui
+package com.elumi.worthittho.core.designsystem
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -40,7 +40,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import com.elumi.worthittho.domain.Fmt
+import com.elumi.worthittho.core.common.Fmt
 
 @Composable
 fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) =
@@ -100,7 +100,6 @@ fun UnderlineText(
     )
 }
 
-/** Kolom rupiah: pemisah ribuan otomatis, kursor selalu di akhir. */
 @Composable
 fun MoneyField(value: Long, onChange: (Long) -> Unit, label: String, modifier: Modifier = Modifier) {
     fun fmt(v: Long) = if (v == 0L) "" else Fmt.rupiah(v)
