@@ -12,7 +12,20 @@ val keystoreProperties = Properties().apply {
     }
 }
 
+// Keep the launcher artwork in sync with the logo at the project root.
+val launcherLogoResources = layout.buildDirectory.dir("generated/res/launcherLogo")
+val copyLauncherLogo = tasks.register<Copy>("copyLauncherLogo") {
+    from(rootProject.file("logo.png"))
+    into(launcherLogoResources.map { it.dir("drawable-nodpi") })
+    rename { "launcher_logo.png" }
+}
+
+tasks.named("preBuild") {
+    dependsOn(copyLauncherLogo)
+}
+
 android {
+    sourceSets.getByName("main").res.srcDir(launcherLogoResources.get().asFile)
     namespace = "com.elumi.worthhours"
     compileSdk {
         version = release(37)
