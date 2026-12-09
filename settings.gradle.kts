@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "worth_it_tho"
+rootProject.name = "worth_hours"
 include(":app")

@@ -1,4 +1,4 @@
-# Worth It Tho
+# Worth Hours
 
 An Android app that helps you pause before impulsive purchases by converting any item's price into the actual **work hours** and **work days** required to earn it.
 
