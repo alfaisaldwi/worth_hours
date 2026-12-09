@@ -13,13 +13,13 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.elumi.worthittho"
+    namespace = "com.elumi.worthhours"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.elumi.worthittho"
+        applicationId = "com.elumi.worthhours"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
