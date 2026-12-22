@@ -12,20 +12,7 @@ val keystoreProperties = Properties().apply {
     }
 }
 
-// Keep the launcher artwork in sync with the logo at the project root.
-val launcherLogoResources = layout.buildDirectory.dir("generated/res/launcherLogo")
-val copyLauncherLogo = tasks.register<Copy>("copyLauncherLogo") {
-    from(rootProject.file("logo.png"))
-    into(launcherLogoResources.map { it.dir("drawable-nodpi") })
-    rename { "launcher_logo.png" }
-}
-
-tasks.named("preBuild") {
-    dependsOn(copyLauncherLogo)
-}
-
 android {
-    sourceSets.getByName("main").res.srcDir(launcherLogoResources.get().asFile)
     namespace = "com.elumi.worthhours"
     compileSdk {
         version = release(37)
@@ -35,7 +22,7 @@ android {
         applicationId = "com.elumi.worthhours"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
+        versionCode = 4
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -57,10 +44,6 @@ android {
         release {
             if (keystorePropertiesFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
-            }
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }

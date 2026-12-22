@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.elumi.worthhours.core.update.UpdateInstallState
 import com.elumi.worthhours.di.AppContainer
 import com.elumi.worthhours.feature.calculator.presentation.CalculatorViewModel
 import com.elumi.worthhours.feature.pricescan.presentation.ScanResultScreen
@@ -19,13 +20,24 @@ import com.elumi.worthhours.feature.profile.presentation.SetupScreen
 @Composable
 fun AppNavHost(
     container: AppContainer,
-    updateDownloaded: Boolean = false,
+    darkMode: Boolean,
+    onDarkModeChange: (Boolean) -> Unit,
+    languageCode: String,
+    onLanguageChange: (String) -> Unit,
+    calculatorLaunch: Int = 0,
+    updateInstallState: UpdateInstallState = UpdateInstallState.IDLE,
     onCompleteUpdate: () -> Unit = {},
+    onRetryUpdate: () -> Unit = {},
 ) {
     val nav = rememberNavController()
     val factory = container.viewModelFactory
     val start = remember(container) {
         if (container.profileRepository.profiles.value.isEmpty()) Route.SETUP else Route.MAIN
+    }
+    LaunchedEffect(calculatorLaunch) {
+        if (calculatorLaunch > 0 && nav.currentDestination?.route != Route.MAIN) {
+            nav.navigate(Route.MAIN) { popUpTo(Route.MAIN) { inclusive = false }; launchSingleTop = true }
+        }
     }
 
     NavHost(nav, startDestination = start) {
@@ -42,8 +54,14 @@ fun AppNavHost(
         composable(Route.MAIN) {
             MainScreen(
                 factory = factory,
-                updateDownloaded = updateDownloaded,
+                darkMode = darkMode,
+                onDarkModeChange = onDarkModeChange,
+                languageCode = languageCode,
+                onLanguageChange = onLanguageChange,
+                calculatorLaunch = calculatorLaunch,
+                updateInstallState = updateInstallState,
                 onCompleteUpdate = onCompleteUpdate,
+                onRetryUpdate = onRetryUpdate,
                 onEditProfile = { nav.navigate(Route.editProfile(it)) },
                 onScanStarted = { nav.navigate(Route.SCAN) { launchSingleTop = true } },
             )

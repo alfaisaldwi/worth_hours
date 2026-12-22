@@ -8,6 +8,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -23,6 +25,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,12 +37,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.elumi.worthhours.R
 import com.elumi.worthhours.core.common.Fmt
 
 @Composable
@@ -48,10 +55,10 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
         onClick = onClick, modifier = modifier.height(56.dp), enabled = enabled,
         shape = RoundedCornerShape(28.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Ink, contentColor = Color.White,
+            containerColor = Ink, contentColor = Bg,
             disabledContainerColor = ChipLine, disabledContentColor = Muted,
         ),
-    ) { Text(text, style = Ty.button) }
+    ) { Text(text, style = Ty.button.copy(color = if (enabled) Bg else Muted)) }
 
 @Composable
 fun OutlineButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) =
@@ -60,6 +67,58 @@ fun OutlineButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
         shape = RoundedCornerShape(28.dp), border = BorderStroke(1.dp, if (enabled) Ink else ChipLine),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink, disabledContentColor = Muted),
     ) { Text(text, style = Ty.button.copy(color = if (enabled) Ink else Muted)) }
+
+@Composable
+fun WorthDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    primaryText: String,
+    onPrimary: () -> Unit,
+    secondaryText: String? = null,
+    onSecondary: (() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = Modifier.fillMaxWidth().widthIn(max = 400.dp),
+            shape = RoundedCornerShape(28.dp),
+            color = Bg,
+            border = BorderStroke(1.dp, Line),
+            shadowElevation = 12.dp,
+        ) {
+            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Box(Modifier.width(36.dp).height(3.dp).background(Accent, RoundedCornerShape(2.dp)))
+                    Text(title, style = Ty.h1.copy(fontSize = 22.sp, lineHeight = 28.sp))
+                }
+                content()
+                Hr()
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                ) {
+                    if (secondaryText != null && onSecondary != null) {
+                        OutlinedButton(
+                            onClick = onSecondary,
+                            modifier = Modifier.width(116.dp).height(48.dp),
+                            shape = RoundedCornerShape(24.dp),
+                            border = BorderStroke(1.dp, Ink),
+                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = Ink),
+                        ) { Text(secondaryText, style = Ty.label) }
+                    }
+                    Button(
+                        onClick = onPrimary,
+                        modifier = Modifier.width(116.dp).height(48.dp),
+                        shape = RoundedCornerShape(24.dp),
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Ink, contentColor = Bg),
+                    ) { Text(primaryText, style = Ty.label.copy(color = Bg)) }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 fun Chip(text: String, modifier: Modifier = Modifier, selected: Boolean = false, compact: Boolean = false, onClick: () -> Unit) {
@@ -73,7 +132,7 @@ fun Chip(text: String, modifier: Modifier = Modifier, selected: Boolean = false,
             .clickable(onClick = onClick)
             .padding(horizontal = if (compact) 0.dp else 16.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = Ty.chip.copy(color = if (selected) Color.White else Ink)) }
+    ) { Text(text, style = Ty.chip.copy(color = if (selected) Bg else Ink)) }
 }
 
 private fun Modifier.clip22(shape: RoundedCornerShape) = this.then(Modifier.clip(shape))
@@ -156,7 +215,12 @@ fun ListRow(title: String, sub: String, trailing: String, trailingColor: Color, 
 
 @Composable
 fun BottomNav(selected: Int, onSelect: (Int) -> Unit) {
-    val tabs = listOf("Hitung", "Riwayat", "Hemat", "Atur")
+    val tabs = listOf(
+        stringResource(R.string.nav_calculate),
+        stringResource(R.string.nav_history),
+        stringResource(R.string.nav_savings),
+        stringResource(R.string.nav_settings),
+    )
     Column(Modifier.background(Bg)) {
         Hr()
         Row(

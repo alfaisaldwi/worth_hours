@@ -1,4 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Worth Hours</string>
+    <string name="app_name" translatable="false">Worth Hours</string>
+    <string name="widget_question">Berapa jam kerja untuk barang ini?</string>
+    <string name="widget_calculate">Hitung harga</string>
+    <string name="widget_description">Sebelum Beli: buka kalkulator tanpa menampilkan data pribadi</string>
+
+    <string name="nav_calculate">Hitung</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_savings">Hemat</string>
+    <string name="nav_settings">Atur</string>
+    <string name="change">Ubah</string>
+    <string name="buy">Beli</string>
+    <string name="not_buy">Tidak jadi</string>
+    <string name="close">Tutup</string>
+    <string name="cancel">Batal</string>
+    <string name="choose">Pilih</string>
+    <string name="unnamed_item">Tanpa nama</string>
+
+    <string name="calc_title">Mau beli apa hari ini?</string>
+    <string name="calc_section_price">01 · HARGA</string>
+    <string name="calc_section_result">02 · HASIL</string>
+    <string name="calc_section_decision">03 · KEPUTUSAN</string>
+    <string name="price_label">Harga barang</string>
+    <string name="item_name_optional">Nama barang (opsional)</string>
+    <string name="item_name_label">Nama barang</string>
+    <string name="choose_price_photo">🖼️ Pilih foto label harga</string>
+    <string name="work_time_intro">Kamu perlu kerja sekitar</string>
+    <string name="result_summary">atau %1$s · %2$s dari gaji sebulan</string>
+    <string name="enter_price">Ketik harga barang di atas.</string>
+    <string name="skipped_snackbar">Mantap! Kamu tidak jadi mengeluarkan %1$s.</string>
+    <string name="saved_tomorrow">Tersimpan. Coba pikirkan lagi besok.</string>
+    <string name="think_24_hours">Pikir dulu 24 jam</string>
+    <string name="select_profile">Pilih profil</string>
+    <string name="before_buy">Sebelum beli</string>
+    <string name="buy_anyway">Tetap beli</string>
+    <string name="think_first">Pikir dulu</string>
+    <string name="recorded_bought">Oke, pembelian dicatat.</string>
+    <string name="equivalent_work_time">Harga barang ini setara %1$s kerja.</string>
+    <string name="question_need">Kamu benar-benar butuh barang ini?</string>
+    <string name="question_same">Sudah punya barang dengan fungsi yang sama?</string>
+    <string name="question_next_week">Minggu depan masih ingin membelinya?</string>
+    <string name="question_often">Barang ini akan sering dipakai?</string>
+    <string name="question_other_goals">Pembelian ini mengganggu tujuan lain?</string>
+
+    <string name="status_bought">Dibeli</string>
+    <string name="status_waiting">Menunggu</string>
+    <string name="empty_history">Belum ada catatan. Mulai dari tab Hitung, yuk.</string>
+    <string name="item_work_summary">%1$s · %2$s kerja</string>
+    <string name="resolve_title">Masih mau beli %1$s?</string>
+    <string name="savings_month">HEMAT · %1$s</string>
+    <string name="savings_summary">tidak jadi dibelanjakan · setara %1$s kerja</string>
+    <string name="latest_records">CATATAN TERAKHIR</string>
+    <string name="history_profile">RIWAYAT · %1$s</string>
+    <string name="all_records">Semua catatan</string>
+
+    <string name="scan_heading">HASIL FOTO</string>
+    <string name="scan_loading">Membaca foto…</string>
+    <string name="scan_confirm_price">Ini harga yang harus dibayar?</string>
+    <string name="scan_pick_price">Pilih harga yang benar.</string>
+    <string name="scan_no_price">Harga belum terbaca.</string>
+    <string name="scan_retry_hint">Coba foto lagi dengan label lebih dekat dan terang, atau ketik sendiri.</string>
+    <string name="scan_other_options">Kalau bukan, pilih yang lain</string>
+    <string name="scan_photo_options">Pilihan dari foto</string>
+    <string name="scan_yes">Ya, benar</string>
+    <string name="scan_no">Bukan</string>
+    <string name="scan_type_manually">Ketik sendiri</string>
+    <string name="scan_note_installment">cicilan per bulan</string>
+    <string name="scan_note_original">harga sebelum diskon</string>
+    <string name="scan_note_after_discount">Harga setelah diskon, terbaca dari foto.</string>
+    <string name="scan_note_from_photo">Terbaca dari foto.</string>
+    <string name="scan_note_computed">Dihitung dari diskon %1$d%%.</string>
+    <string name="scan_note_other">harga lain di foto</string>
+
+    <string name="settings_heading">ATUR</string>
+    <string name="work_profiles">Profil kerja</string>
+    <string name="profile_summary">%1$s · %2$d hari · %3$s/hari</string>
+    <string name="active">Aktif</string>
+    <string name="use">Pakai</string>
+    <string name="add_profile">+ Tambah profil</string>
+    <string name="appearance_heading">TAMPILAN</string>
+    <string name="dark_mode">Mode gelap</string>
+    <string name="dark_mode_hint">Lebih nyaman saat cahaya redup</string>
+    <string name="app_language">Bahasa aplikasi</string>
+    <string name="language_indonesian">Indonesia</string>
+    <string name="language_english">English</string>
+    <string name="language_system">Default sistem</string>
+    <string name="language_hint">Pilih bahasa di pengaturan perangkat</string>
+    <string name="about_heading">TENTANG</string>
+    <string name="about_app">Tentang aplikasi</string>
+    <string name="view">Lihat</string>
+    <string name="data_on_device">Profil dan riwayat tersimpan di HP ini.</string>
+    <string name="about_title">Tentang Worth Hours</string>
+    <string name="about_description">Lihat harga barang sebagai waktu kerja supaya keputusan belanja lebih mantap.</string>
+    <string name="about_storage">Profil dan riwayat belanja tersimpan di perangkat ini.</string>
+    <string name="version">Versi %1$s</string>
+    <string name="made_by" translatable="false">Made by Elumi</string>
+
+    <string name="setup_heading">SETUP</string>
+    <string name="profile_heading">PROFIL</string>
+    <string name="setup_title">Isi data kerjamu, cukup sekali.</string>
+    <string name="profile_title">Data kerja profil ini.</string>
+    <string name="local_only">Hanya tersimpan di HP kamu.</string>
+    <string name="profile_name">Nama profil</string>
+    <string name="default_profile_name">Kerja Utama</string>
+    <string name="monthly_net_salary">Gaji sebulan (bersih)</string>
+    <string name="monthly_salary">Gaji sebulan</string>
+    <string name="work_days">Hari kerja</string>
+    <string name="monday_friday">Senin–Jumat</string>
+    <string name="monday_saturday">Senin–Sabtu</string>
+    <string name="choose_days">Pilih sendiri</string>
+    <string name="day_mon">Sen</string>
+    <string name="day_tue">Sel</string>
+    <string name="day_wed">Rab</string>
+    <string name="day_thu">Kam</string>
+    <string name="day_fri">Jum</string>
+    <string name="day_sat">Sab</string>
+    <string name="day_sun">Min</string>
+    <string name="hours_per_day">Jam kerja sehari</string>
+    <string name="hourly_worth">1 jam kerjamu bernilai</string>
+    <string name="save_and_start">Simpan dan mulai</string>
+
+    <string name="update_downloaded">Update siap dipasang.</string>
+    <string name="update_installing">Memasang update…</string>
+    <string name="update_install_failed">Update gagal dipasang. Coba lagi atau buka Play Store.</string>
+    <string name="retry">Coba lagi</string>
+    <string name="restart">Pasang</string>
 </resources>

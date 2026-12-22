@@ -17,11 +17,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.elumi.worthhours.R
 import com.elumi.worthhours.core.designsystem.Bg
 import com.elumi.worthhours.core.designsystem.BottomNav
+import com.elumi.worthhours.core.update.UpdateInstallState
 import com.elumi.worthhours.feature.calculator.presentation.CalculatorScreen
 import com.elumi.worthhours.feature.calculator.presentation.CalculatorViewModel
 import com.elumi.worthhours.feature.history.presentation.HistoryScreen
@@ -33,8 +36,14 @@ import com.elumi.worthhours.feature.profile.presentation.SettingsScreen
 @Composable
 fun MainScreen(
     factory: ViewModelProvider.Factory,
-    updateDownloaded: Boolean = false,
+    darkMode: Boolean,
+    onDarkModeChange: (Boolean) -> Unit,
+    languageCode: String,
+    onLanguageChange: (String) -> Unit,
+    calculatorLaunch: Int = 0,
+    updateInstallState: UpdateInstallState = UpdateInstallState.IDLE,
     onCompleteUpdate: () -> Unit = {},
+    onRetryUpdate: () -> Unit = {},
     onEditProfile: (String?) -> Unit,
     onScanStarted: () -> Unit,
 ) {
@@ -45,19 +54,38 @@ fun MainScreen(
     val history by historyVm.state.collectAsStateWithLifecycle()
     val profiles by profileVm.profiles.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(calculatorLaunch) { if (calculatorLaunch > 0) tab = 0 }
     val snack = remember { SnackbarHostState() }
+    val updateMessage = stringResource(R.string.update_downloaded)
+    val restartLabel = stringResource(R.string.restart)
+    val installingMessage = stringResource(R.string.update_installing)
+    val failedMessage = stringResource(R.string.update_install_failed)
+    val retryLabel = stringResource(R.string.retry)
 
     LaunchedEffect(calc.scan != null) { if (calc.scan != null) onScanStarted() }
-    LaunchedEffect(updateDownloaded) {
-        if (updateDownloaded) {
-            val result = snack.showSnackbar(
-                message = "Pembaruan selesai diunduh.",
-                actionLabel = "Restart",
+    LaunchedEffect(updateInstallState, updateMessage, restartLabel, installingMessage, failedMessage, retryLabel) {
+        when (updateInstallState) {
+            UpdateInstallState.DOWNLOADED -> {
+                val result = snack.showSnackbar(
+                    message = updateMessage,
+                    actionLabel = restartLabel,
+                    duration = SnackbarDuration.Indefinite,
+                )
+                if (result == SnackbarResult.ActionPerformed) onCompleteUpdate()
+            }
+            UpdateInstallState.INSTALLING -> snack.showSnackbar(
+                message = installingMessage,
                 duration = SnackbarDuration.Indefinite,
             )
-            if (result == SnackbarResult.ActionPerformed) {
-                onCompleteUpdate()
+            UpdateInstallState.FAILED -> {
+                val result = snack.showSnackbar(
+                    message = failedMessage,
+                    actionLabel = retryLabel,
+                    duration = SnackbarDuration.Indefinite,
+                )
+                if (result == SnackbarResult.ActionPerformed) onRetryUpdate()
             }
+            UpdateInstallState.IDLE -> Unit
         }
     }
 
@@ -71,7 +99,15 @@ fun MainScreen(
                 0 -> CalculatorScreen(calc, snack, calcVm::onPrice, calcVm::onName, calcVm::record, calcVm::onPhoto, calcVm::selectProfile)
                 1 -> HistoryScreen(history, historyVm::resolve)
                 2 -> SavingsScreen(history, historyVm::resolve)
-                else -> SettingsScreen(profiles, profileVm::setActive) { onEditProfile(it?.id) }
+                else -> SettingsScreen(
+                    profiles = profiles,
+                    onUse = profileVm::setActive,
+                    onEdit = { onEditProfile(it?.id) },
+                    darkMode = darkMode,
+                    onDarkModeChange = onDarkModeChange,
+                    languageCode = languageCode,
+                    onLanguageChange = onLanguageChange,
+                )
             }
         }
     }

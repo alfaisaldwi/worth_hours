@@ -1,49 +1,74 @@
 package com.elumi.worthhours.core.common
 
+import java.text.DateFormatSymbols
 import java.text.NumberFormat
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.roundToLong
 
 object Fmt {
-    private val id = Locale("id", "ID")
-    private val nf = NumberFormat.getIntegerInstance(id)
+    private val indonesian = Locale.forLanguageTag("id-ID")
 
-    fun rupiah(v: Long, space: Boolean = true) = (if (space) "Rp " else "Rp") + nf.format(v)
+    private fun locale(): Locale =
+        if (Locale.getDefault().language == "en") Locale.getDefault() else indonesian
 
-    fun rupiahShort(v: Long): String =
-        if (v >= 1_000_000) "Rp${"%.1f".format(id, v / 1_000_000.0).removeSuffix(",0")} juta" else rupiah(v, false)
+    private fun decimal(value: Double, locale: Locale): String =
+        if (value % 1.0 == 0.0) value.toLong().toString() else String.format(locale, "%.1f", value)
 
-    private fun dec(v: Double): String =
-        if (v % 1.0 == 0.0) v.toLong().toString() else String.format(id, "%.1f", v)
+    fun rupiah(value: Long, space: Boolean = true): String =
+        (if (space) "Rp " else "Rp") + NumberFormat.getIntegerInstance(locale()).format(value)
 
-    fun hours(h: Double): String = when {
-        h < 1 -> "${(h * 60).roundToLong().coerceAtLeast(1)} menit"
-        h < 10 -> "${dec(Math.round(h * 10) / 10.0)} jam"
-        else -> "${h.roundToLong()} jam"
+    fun rupiahShort(value: Long): String {
+        if (value < 1_000_000) return rupiah(value, false)
+        val current = locale()
+        val number = decimal(value / 1_000_000.0, current)
+        return if (current.language == "en") "Rp${number}M" else "Rp${number} juta"
     }
 
-    fun days(d: Double): String = when {
-        d < 1 -> "kurang dari 1 hari kerja"
-        d < 2 -> "sekitar ${dec(Math.round(d * 10) / 10.0)} hari kerja"
-        else -> "sekitar ${d.roundToLong()} hari kerja"
+    fun hours(hours: Double): String {
+        val current = locale()
+        if (hours < 1) {
+            val minutes = (hours * 60).roundToLong().coerceAtLeast(1)
+            return if (current.language == "en") {
+                "$minutes ${if (minutes == 1L) "minute" else "minutes"}"
+            } else "$minutes menit"
+        }
+        val count = if (hours < 10) Math.round(hours * 10) / 10.0 else hours.roundToLong().toDouble()
+        val number = decimal(count, current)
+        return if (current.language == "en") {
+            "$number ${if (count == 1.0) "hour" else "hours"}"
+        } else "$number jam"
     }
 
-    fun percent(p: Double): String = if (p < 1) "<1%" else "${p.roundToLong()}%"
+    fun days(days: Double): String {
+        val current = locale()
+        if (days < 1) return if (current.language == "en") "less than 1 workday" else "kurang dari 1 hari kerja"
+        val value = if (days < 2) Math.round(days * 10) / 10.0 else days.roundToLong().toDouble()
+        val number = decimal(value, current)
+        return if (current.language == "en") {
+            "about $number ${if (value == 1.0) "workday" else "workdays"}"
+        } else {
+            "sekitar $number hari kerja"
+        }
+    }
 
-    fun hoursPerDay(h: Double): String = "${dec(h)} jam"
+    fun percent(percent: Double): String = if (percent < 1) "<1%" else "${percent.roundToLong()}%"
 
-    private val months = listOf(
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
-        "Agustus", "September", "Oktober", "November", "Desember",
-    )
+    fun hoursPerDay(hours: Double): String {
+        val current = locale()
+        val number = decimal(hours, current)
+        return if (current.language == "en") "$number ${if (hours == 1.0) "hour" else "hours"}" else "$number jam"
+    }
 
-    fun monthName(millis: Long = System.currentTimeMillis()): String =
-        months[Calendar.getInstance().apply { timeInMillis = millis }.get(Calendar.MONTH)]
+    fun monthName(millis: Long = System.currentTimeMillis()): String {
+        val current = locale()
+        val month = Calendar.getInstance(current).apply { timeInMillis = millis }.get(Calendar.MONTH)
+        return DateFormatSymbols(current).months[month]
+    }
 
     fun isThisMonth(millis: Long): Boolean {
-        val a = Calendar.getInstance()
-        val b = Calendar.getInstance().apply { timeInMillis = millis }
-        return a.get(Calendar.YEAR) == b.get(Calendar.YEAR) && a.get(Calendar.MONTH) == b.get(Calendar.MONTH)
+        val now = Calendar.getInstance()
+        val item = Calendar.getInstance().apply { timeInMillis = millis }
+        return now.get(Calendar.YEAR) == item.get(Calendar.YEAR) && now.get(Calendar.MONTH) == item.get(Calendar.MONTH)
     }
 }
